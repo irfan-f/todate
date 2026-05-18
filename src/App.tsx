@@ -18,6 +18,14 @@ import { randomUUID } from './utils/id';
 import * as exportImport from './storage/exportImport';
 import type { NormalizedImport } from './storage/exportImport';
 import { saveToDrive, loadFromDrive, isDriveSyncAvailable } from './storage/drive';
+import {
+  buildGithubIssueTemplateChooserUrl,
+  TODATE_REPO_URL,
+} from './lib/githubIssues';
+
+const todateFeedbackIssuesUrl = buildGithubIssueTemplateChooserUrl(TODATE_REPO_URL);
+const todateFeedbackTitle =
+  'Report feedback or bugs for Todate on GitHub (opens in a new tab — choose a template)';
 
 type ImportStrategy = 'replace' | 'merge' | 'add';
 
@@ -428,8 +436,18 @@ function App() {
           </h1>
         </div>
 
-        <div className="justify-self-center">
+        <div className="justify-self-center flex flex-col items-center gap-1 min-w-0">
           <ThemeToggle theme={theme} setTheme={setTheme} />
+          <a
+            href={todateFeedbackIssuesUrl}
+            className="text-on-surface/80 hover:text-on-surface text-xs underline-offset-2 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={todateFeedbackTitle}
+            title={todateFeedbackTitle}
+          >
+            Report feedback
+          </a>
         </div>
 
         <nav className="flex flex-row items-center gap-2 sm:gap-3 justify-self-end" aria-label="Filter and create">

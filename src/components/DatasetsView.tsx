@@ -33,12 +33,14 @@ function ToolbarIconBtn({
   ariaLabel,
   ariaExpanded,
   ariaHaspopup,
+  className,
   children,
 }: {
   onClick: () => void;
   ariaLabel: string;
   ariaExpanded?: boolean;
   ariaHaspopup?: 'menu';
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -49,7 +51,7 @@ function ToolbarIconBtn({
       title={ariaLabel}
       aria-expanded={ariaExpanded}
       aria-haspopup={ariaHaspopup}
-      className="btn-icon"
+      className={className ? `btn-icon ${className}` : 'btn-icon'}
     >
       {children}
     </button>
@@ -227,8 +229,9 @@ export default function DatasetsView({
                 ariaLabel="Google Drive"
                 ariaExpanded={driveMenuOpen}
                 ariaHaspopup="menu"
+                className="btn-icon-stroke-muted"
               >
-                <Icon src={icons.drive} className="w-4 h-4 shrink-0" />
+                <Icon src={icons.drive} className="w-3.5 h-3.5 shrink-0" />
               </ToolbarIconBtn>
             </span>
           )}
