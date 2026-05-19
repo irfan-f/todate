@@ -2,7 +2,9 @@
 
 Timeline web app for dated moments and ranges: tags, **school-year** scheduling, optional **Google Drive** backup, and **light/dark** themes. Data stays in the browser unless you export or sync.
 
-**Live:** [irfan-f.github.io/todate](https://irfan-f.github.io/todate/) · **Repo:** [github.com/irfan-f/todate](https://github.com/irfan-f/todate)
+**Live:** [todate.irfan-f.com](https://todate.irfan-f.com)  
+**Repo:** [github.com/irfan-f/todate](https://github.com/irfan-f/todate)  
+**Deploy:** [deploy/README.md](deploy/README.md)
 
 ## Stack
 
@@ -30,14 +32,14 @@ npm run dev:sample
 |--------|-------------|
 | `npm run dev` | Vite dev server |
 | `npm run dev:sample` | Dev with `VITE_SAMPLE_DATA=true` |
-| `npm run build` | Typecheck + production build (`base: /todate/`) |
+| `npm run build` | Typecheck + production build |
 | `npm run preview` | Serve `dist/` |
 | `npm run test` / `npm run test:run` | Vitest |
 | `npm run lint` | ESLint |
 
 ## Deploy
 
-Production builds use `base: '/todate/'` for GitHub Pages under the `/todate/` path.
+Production hosting is **todate.irfan-f.com** on the VPS (rsync). See [deploy/README.md](deploy/README.md).
 
 ## Backlog (ideas)
 
