@@ -1,14 +1,27 @@
-import { useState, useRef } from 'react';
-import { useClickOutside } from '../hooks/useClickOutside';
 import type { Theme } from '../hooks/useTheme';
 import Icon from './Icon';
 import { icons } from '../icons';
 
-const LABELS: Record<Theme, string> = {
-  light: 'Light',
-  dark: 'Dark',
-  system: 'System',
+const NEXT_THEME: Record<Theme, Theme> = {
+  light: 'dark',
+  dark: 'system',
+  system: 'light',
 };
+
+const SWITCH_TO_PHRASE: Record<Theme, string> = {
+  light: 'Switch to dark mode',
+  dark: 'Switch to system theme',
+  system: 'Switch to light mode',
+};
+
+function NextThemeIcon({ theme }: { theme: Theme }) {
+  const next = NEXT_THEME[theme];
+  if (next === 'light')
+    return <Icon src={icons.lightMode} className="h-6 w-6 shrink-0 sm:h-5 sm:w-5" aria-hidden />;
+  if (next === 'dark')
+    return <Icon src={icons.darkMode} className="h-6 w-6 shrink-0 sm:h-5 sm:w-5" aria-hidden />;
+  return <Icon src={icons.defaultMode} className="h-6 w-6 shrink-0 sm:h-5 sm:w-5" aria-hidden />;
+}
 
 export default function ThemeToggle({
   theme,
@@ -17,56 +30,19 @@ export default function ThemeToggle({
   theme: Theme;
   setTheme: (t: Theme) => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useClickOutside(ref, () => setOpen(false), open);
-
-  const listboxId = 'theme-listbox';
-
   return (
-    <div ref={ref} className="relative">
-      <button
-        type="button"
-        id="theme-toggle"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        aria-controls={open ? listboxId : undefined}
-        aria-label="Theme"
-        title={`Theme: ${LABELS[theme]}`}
-        className="btn-nav-header min-h-[44px] min-w-[44px]"
-      >
-        <Icon
-          src={theme === 'light' ? icons.lightMode : theme === 'dark' ? icons.darkMode : icons.defaultMode}
-          className="w-6 h-6 sm:w-5 sm:h-5"
-          aria-hidden
-        />
-      </button>
-      {open && (
-        <div
-          id={listboxId}
-          role="listbox"
-          aria-label="Theme options"
-          className="absolute right-0 top-full mt-1 py-1 min-w-32 rounded-lg bg-surface-panel border border-border shadow-lg z-50"
-        >
-          {(['light', 'dark', 'system'] as const).map((t) => (
-            <button
-              key={t}
-              role="option"
-              aria-selected={theme === t}
-              type="button"
-              onClick={() => {
-                setTheme(t);
-                setOpen(false);
-              }}
-              className="w-full text-left px-4 py-2 text-sm text-on-surface hover:bg-secondary/50 focus:outline-none focus-visible:ring-1 focus-visible:ring-focus rounded cursor-pointer"
-            >
-              {LABELS[t]}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <button
+      type="button"
+      id="theme-toggle"
+      onClick={() => setTheme(NEXT_THEME[theme])}
+      aria-label={SWITCH_TO_PHRASE[theme]}
+      title={SWITCH_TO_PHRASE[theme]}
+      className="btn-nav-header inline-flex min-h-[44px] min-w-[44px] items-center gap-2 px-2 sm:min-w-0 sm:px-3"
+    >
+      <NextThemeIcon theme={theme} />
+      <span className="hidden max-w-[10.5rem] truncate text-left text-xs font-semibold sm:inline">
+        {SWITCH_TO_PHRASE[theme]}
+      </span>
+    </button>
   );
 }
