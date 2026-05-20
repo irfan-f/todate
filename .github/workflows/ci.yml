@@ -1,21 +1,32 @@
-name: Test
+name: CI
+
 on:
   pull_request:
+  push:
+    branches: [main]
+
 jobs:
   test:
-    name: Test & build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout repo
+      - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
-      - name: Install dependencies
+          cache: npm
+
+      - name: Install
         run: npm ci
-      - name: Run tests
+
+      - name: Audit
+        run: npm audit --audit-level=critical
+
+      - name: Test
         run: npm run test:run
+
       - name: Build
         run: npm run build
